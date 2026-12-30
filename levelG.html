@@ -48,6 +48,18 @@
       color: #ff0;
       min-height: 50px;
     }
+    .error-box {
+      background: #200;
+      border: 2px solid #f00;
+      color: #f00;
+      padding: 15px;
+      margin: 20px auto;
+      max-width: 600px;
+      text-align: left;
+      font-size: 14px;
+      white-space: pre-wrap;
+      display: none;
+    }
     .code-insert {
       font-family: monospace;
       color: #444;
@@ -77,6 +89,13 @@
     <button onclick="answer1('no')">Нет</button>
   </div>
   <div id="a1" class="answer"></div>
+  <div id="error1" class="error-box">
+    FATAL ERROR: 0xDEADBEEF
+    Stack trace: user.stalker_mode = true
+    [SYSTEM]: попытка обойти проверку безопасности
+    ...
+    ...соединение прервано
+  </div>
 
   <div id="q2" class="question" style="display:none;">Кто ты?</div>
   <div id="q2-buttons" style="display:none;">
@@ -105,11 +124,14 @@
       const a = document.getElementById('a1');
       if (val === 'yes') {
         a.innerText = 'Привет!';
+        document.getElementById('q2').style.display = 'block';
+        document.getElementById('q2-buttons').style.display = 'block';
       } else {
-        a.innerText = 'Тогда зачем ты следишь за мной?';
+        // Показываем фейковую ошибку, дальнейшие вопросы НЕ открываются
+        document.getElementById('error1').style.display = 'block';
+        a.innerText = '';
+        // Второй вопрос остаётся скрытым
       }
-      document.getElementById('q2').style.display = 'block';
-      document.getElementById('q2-buttons').style.display = 'block';
     }
 
     function answer2(val) {
@@ -120,7 +142,8 @@
     }
 
     function answer3(val) {
-      const a = document.getElementById('a3');
+19:06
+const a = document.getElementById('a3');
       if (val === 'yes') {
         a.innerText = 'Отлично, продолжай в том же духе! Но как ты пойдешь дальше? Пересмотрим другие варианты ответов.';
       } else if (val === 'no') {
@@ -133,4 +156,160 @@
 
 </body>
 </html>
-17:37
+19:06
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Уровень G — Викторина</title>
+  <meta charset="utf-8">
+  <style>
+    body {
+      background: #000;
+      color: #fff;
+      font-family: monospace;
+      text-align: center;
+      padding: 5vh 10px;
+      overflow-x: hidden;
+    }
+    h1 {
+      background: linear-gradient(90deg, red, orange, yellow, green, cyan, blue, violet);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-size: 28px;
+    }
+    .question {
+      font-size: 20px;
+      margin: 30px 0 15px;
+      background: linear-gradient(90deg, violet, blue, cyan, green, yellow, orange, red);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    button {
+      background: #111;
+      color: #0f0;
+      border: 1px solid #0f0;
+      padding: 10px 20px;
+      margin: 5px;
+      font-family: monospace;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    button:hover {
+      background: #0f0;
+      color: #000;
+    }
+    .answer {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #ff0;
+      min-height: 50px;
+    }
+    .error-box {
+      background: #200;
+      border: 2px solid #f00;
+      color: #f00;
+      padding: 15px;
+      margin: 20px auto;
+      max-width: 600px;
+      text-align: left;
+      font-size: 14px;
+      white-space: pre-wrap;
+      display: none;
+    }
+    .code-insert {
+      font-family: monospace;
+      color: #444;
+      font-size: 12px;
+      text-align: left;
+      margin: 30px auto;
+      max-width: 600px;
+      background: #0a0a0a;
+      padding: 10px;
+      border-left: 2px solid #f00;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .hidden-link {
+      color: #222;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Уровень G — Викторина</h1>
+
+  <div id="q1" class="question">Ты знаешь меня лично?</div>
+  <div id="q1-buttons">
+    <button onclick="answer1('yes')">Да</button>
+    <button onclick="answer1('no')">Нет</button>
+  </div>
+  <div id="a1" class="answer"></div>
+  <div id="error1" class="error-box">
+    FATAL ERROR: 0xDEADBEEF
+    Stack trace: user.stalker_mode = true
+    [SYSTEM]: попытка обойти проверку безопасности
+    ...
+    ...соединение прервано
+  </div>
+
+  <div id="q2" class="question" style="display:none;">Кто ты?</div>
+  <div id="q2-buttons" style="display:none;">
+    <button onclick="answer2('classmate')">Одноклассник</button>
+    <button onclick="answer2('friend')">Друг</button>
+    <button onclick="answer2('relative')">Родственник</button>
+  </div>
+  <div id="a2" class="answer"></div>
+
+  <div id="q3" class="question" style="display:none;">Ты хочешь идти дальше?</div>
+  <div id="q3-buttons" style="display:none;">
+    <button onclick="answer3('yes')">Да</button>
+    <button onclick="answer3('no')">Нет</button>
+    <button onclick="answer3('further')">Дальше, это куда?</button>
+  </div>
+  <div id="a3" class="answer"></div>
+
+  <div class="code-insert">
+    &lt;!-- ERROR: 0x3F4A --&gt;
+    if (user.knowsMe === false) { throw new Error("stalking detected"); }
+    // system.buffer.overflow: 104-116-116-112-115...
+  </div>
+
+  <script>
+    function answer1(val) {
+      const a = document.getElementById('a1');
+      if (val === 'yes') {
+        a.innerText = 'Привет!';
+        document.getElementById('q2').style.display = 'block';
+        document.getElementById('q2-buttons').style.display = 'block';
+      } else {
+        // Показываем фейковую ошибку, дальнейшие вопросы НЕ открываются
+        document.getElementById('error1').style.display = 'block';
+        a.innerText = '';
+        // Второй вопрос остаётся скрытым
+      }
+    }
+
+    function answer2(val) {
+      const a = document.getElementById('a2');
+      a.innerText = 'Принято.';
+      document.getElementById('q3').style.display = 'block';
+      document.getElementById('q3-buttons').style.display = 'block';
+    }
+
+    function answer3(val) {const a = document.getElementById('a3');
+      if (val === 'yes') {
+        a.innerText = 'Отлично, продолжай в том же духе! Но как ты пойдешь дальше? Пересмотрим другие варианты ответов.';
+      } else if (val === 'no') {
+        a.innerText = 'Зачем тогда зашёл так далеко?)))';
+      } else {
+        a.innerHTML = 'Узнаешь: <span class="hidden-link">104-116-116-112-115-58-47-47-101-120-104-97-119-119-107-46-103-105-116-104-117-98-46-105-111-47-108-101-118-101-108-70-46-104-116-109-108</span>';
+      }
+    }
+  </script>
+
+</body>
+</html>
